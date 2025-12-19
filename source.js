@@ -1,6 +1,14 @@
 document.getElementById("Rock").addEventListener("click", () => playgame("Rock"));
 document.getElementById("Paper").addEventListener("click", () => playgame("Paper"));
 document.getElementById("Scissor").addEventListener("click", () => playgame("Scissor"));
+document.getElementById("Reset").addEventListener("click", () => resetScore());
+let score = JSON.parse(localStorage.getItem("score")) || {
+  Wins: 0,
+  losses: 0,
+  ties: 0
+};
+
+
 function generaterandom(){
   let computermove='';
   const randomnumber=Math.random();
@@ -20,10 +28,31 @@ function playgame(playermove){
   const compmove=generaterandom();
 
 if(playermove==compmove){
-   alert(`You picked ${playermove},computer picked ${compmove},tied`);
+  score.ties+=1;
+   alert(`You picked ${playermove},computer picked ${compmove},tied \n \n wins:${score.Wins},Losses:${score.losses},ties:${score.ties}`);
+    localStorage.setItem("score", JSON.stringify(score));
+   return;
 }
-const win= (compmove==="Rock"&& playermove==="Scissor")||(compmove==="Paper"&& playermove==="Scissor")||(compmove==="Scissor"&& playermove==="Rock");
+const win =
+ (compmove==="Scissor" && playermove==="Rock") ||
+ (compmove==="Paper" && playermove==="Scissor") ||
+ (compmove==="Rock" && playermove==="Paper");
 
-alert(`You picked ${playermove},computer picked ${compmove},${win?"You win":"You Lose"}`);
+win?score.Wins+=1:score.losses+=1;
+ localStorage.setItem("score", JSON.stringify(score));
+
+alert(`You picked ${playermove},computer picked ${compmove},${win?"You win":"You Lose"} \n wins:${score.Wins},Losses:${score.losses},ties:${score.ties}`);
   
 }
+function resetScore(){
+  score.Wins=0;
+  score.losses=0;
+  score.ties=0;
+  localStorage.removeItem("score");
+  alert("Score reset!");
+}
+
+
+
+
+
