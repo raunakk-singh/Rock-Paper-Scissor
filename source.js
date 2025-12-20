@@ -1,6 +1,8 @@
 document.getElementById("Rock").addEventListener("click", () => playgame("Rock"));
 document.getElementById("Paper").addEventListener("click", () => playgame("Paper"));
 document.getElementById("Scissor").addEventListener("click", () => playgame("Scissor"));
+const resultElement=document.getElementById("result");
+
 document.getElementById("Reset").addEventListener("click", () => resetScore());
 let score = JSON.parse(localStorage.getItem("score")) || {
   Wins: 0,
